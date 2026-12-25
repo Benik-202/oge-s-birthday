@@ -1,0 +1,32 @@
+// Entry point: starts each feature. Later stages add one module each.
+import { content } from "./content.js";
+import { fillText } from "./modules/text.js";
+import { initMenu } from "./modules/menu.js";
+import { initImages } from "./modules/images.js";
+import { initTimeline } from "./modules/timeline.js";
+import { initGallery } from "./modules/gallery.js";
+import { initReasons } from "./modules/reasons.js";
+import { initLetter } from "./modules/letter.js";
+import { initGift } from "./modules/gift.js";
+import { initConfession } from "./modules/confession.js";
+import { initProposal } from "./modules/proposal.js";
+import { initReveal } from "./modules/reveal.js";
+import { initWelcome } from "./modules/welcome.js";
+import { initMusic } from "./modules/music.js";
+import { initCelebration } from "./modules/celebration.js";
+
+fillText(content);
+initCelebration(content);
+initMenu();
+initImages();
+initTimeline();
+initGallery();
+initReasons();
+initLetter();
+initGift();
+initConfession();
+initProposal();
+initReveal();
+const welcome = initWelcome();
+const music = initMusic();
+welcome.onOpen(music.play);

@@ -1,0 +1,38 @@
+/* Editorial masonry gallery and full-screen viewer. */
+.gallery { columns: 2; column-gap: 0.6rem; max-width: 72rem; margin: var(--space-5) auto 0; }
+.tile {
+  position: relative; display: block; width: 100%; margin: 0 0 0.6rem; padding: 0;
+  border: 0; overflow: hidden; break-inside: avoid; cursor: zoom-in; background: var(--blush);
+}
+.tile:disabled { cursor: default; }
+.tile:disabled::before {
+  content: attr(data-file); position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: var(--size-small); color: var(--burgundy);
+}
+.tile img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+  opacity: 0; transform: scale(1.06); transition: opacity 0.7s, transform 1.2s;
+}
+.tile.is-loaded img { opacity: 1; transform: none; }
+@media (hover: hover) { .tile.is-loaded:hover img { transform: scale(1.04); } }
+@media (min-width: 900px) { .gallery { columns: 3; column-gap: 1.25rem; } .tile { margin-bottom: 1.25rem; } }
+
+.lightbox {
+  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: #16060a; color: var(--cream);
+}
+.lightbox[open] { display: grid; grid-template-rows: auto 1fr auto; animation: lightbox-in 0.35s; }
+@keyframes lightbox-in { from { opacity: 0; } }
+:root:has(.lightbox[open]) { overflow: hidden; }
+.lightbox figure { min-height: 0; display: grid; grid-template-rows: 1fr auto; text-align: center; }
+.lightbox img { width: 100%; height: 100%; min-height: 0; object-fit: contain; touch-action: pan-y pinch-zoom; transition: opacity 0.3s; }
+.lightbox img.is-changing { opacity: 0; }
+.lightbox figcaption { padding: var(--space-2); font: italic 1.25rem/1.4 var(--font-display); }
+.lightbox button { min-width: 3rem; min-height: 3rem; padding: 0 var(--space-2); background: none; border: 1px solid var(--gold); border-radius: var(--radius-pill); cursor: pointer; }
+.lightbox [data-close] { justify-self: end; margin: var(--space-2); }
+.lightbox__nav { display: flex; justify-content: center; gap: var(--space-3); padding: var(--space-2) var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile img, .lightbox img { transition: none; transform: none; }
+  .lightbox[open] { animation: none; }
+}

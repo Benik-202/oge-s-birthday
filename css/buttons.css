@@ -1,0 +1,40 @@
+/* Buttons: primary (default), secondary, ghost, light (dark backgrounds), icon. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--burgundy);
+  border-radius: var(--radius-pill);
+  background: var(--burgundy);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--speed-fast), color var(--speed-fast);
+}
+
+.button:hover { background: var(--wine); }
+
+.button--secondary { background: transparent; color: var(--burgundy); }
+.button--secondary:hover { background: var(--burgundy); color: var(--cream); }
+
+.button--ghost { border-color: transparent; background: transparent; color: var(--burgundy); text-decoration: underline; text-underline-offset: 4px; }
+.button--ghost:hover { background: rgba(107, 30, 46, 0.08); }
+
+.button--light { border-color: var(--blush); background: var(--blush); color: var(--wine); }
+.button--light:hover { background: var(--cream); }
+
+.button--icon { width: 44px; min-height: 44px; padding: 0; }
+
+.button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}

@@ -1,0 +1,219 @@
+/* PHASE 4: Birthday celebration. */
+#celebration {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+#celebration .section__inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Flowers at the edges */
+.celebration__flowers {
+  position: absolute;
+  width: clamp(4.5rem, 16vw, 11rem);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.celebration__flowers--left { left: -1.25rem; top: 8%; }
+.celebration__flowers--right { right: -1.25rem; bottom: 6%; scale: -1 1; }
+
+/* Animated heading: letters rise in one after another */
+.celebration__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.celebration__letter {
+  display: inline-block;
+}
+
+#celebration-title.is-visible .celebration__letter {
+  animation: letter 0.7s both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+@keyframes letter {
+  from { opacity: 0; transform: translateY(0.6em) rotate(8deg); }
+  60% { transform: translateY(-0.12em); }
+}
+
+/* Cake and candles */
+.cake {
+  position: relative;
+  width: min(100%, 20rem);
+  margin: 5.5rem auto 0;
+}
+
+.cake img {
+  width: 100%;
+  height: auto;
+}
+
+.cake__candles {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 81%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.candle {
+  position: relative;
+  width: 44px;
+  height: 5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* wax stick */
+.candle::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 3rem;
+  border-radius: 3px;
+  background: repeating-linear-gradient(135deg, var(--gold) 0 5px, var(--paper) 5px 10px);
+}
+
+/* flame */
+.candle::after {
+  content: "";
+  position: absolute;
+  bottom: 3.2rem;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 22px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 70%, #fff6c8, #ffb938 55%, #e8702a);
+  box-shadow: 0 0 16px 4px rgba(255, 185, 56, 0.55);
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+}
+
+.candle:nth-child(even)::after { animation-delay: -0.45s; }
+
+@keyframes flicker {
+  from { transform: scale(1) rotate(-3deg); }
+  to { transform: scale(0.92, 1.08) rotate(3deg); }
+}
+
+/* blown out: flame becomes a wisp of smoke */
+.candle.is-out::after {
+  background: rgba(44, 27, 31, 0.25);
+  box-shadow: none;
+  animation: smoke 1.4s ease-out forwards;
+}
+
+@keyframes smoke {
+  to { opacity: 0; transform: translateY(-1.5rem) scale(0.6, 1.4); }
+}
+
+.celebration__status {
+  margin-top: var(--space-3);
+}
+
+#celebration #blow-candles {
+  margin-top: var(--space-2);
+}
+
+/* Message, wishes and portrait: stacked on phones, side by side when wide */
+.celebration__message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.celebration__wishes {
+  max-width: 32rem;
+}
+
+.celebration__wishes li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.celebration__wishes:not([hidden]) {
+  animation: rise 0.9s both;
+}
+
+.celebration__portrait.media {
+  width: min(100%, 18rem);
+}
+
+@media (min-width: 800px) {
+  .celebration__message {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+/* Music controls */
+.music-controls {
+  margin-top: var(--space-5);
+}
+
+.music-controls[hidden] {
+  display: none;
+}
+
+#celebration .music-controls .button {
+  margin-top: 0;
+}
+
+/* Floating hearts */
+.float-heart {
+  position: absolute;
+  bottom: -2rem;
+  color: var(--rose);
+  opacity: 0;
+  pointer-events: none;
+  animation: float var(--duration) linear infinite paused;
+  animation-delay: var(--delay);
+}
+
+#celebration.is-live .float-heart {
+  animation-play-state: running;
+}
+
+@keyframes float {
+  10%, 80% { opacity: 0.45; }
+  to { transform: translateY(-80vh) rotate(20deg); opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  top: -1rem;
+  z-index: 60;
+  width: 8px;
+  height: 14px;
+  pointer-events: none;
+  animation: confetti var(--duration) ease-in forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes confetti {
+  to { transform: translate(var(--drift), 105vh) rotate(var(--turn)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #celebration *,
+  .candle::after {
+    animation: none !important;
+  }
+
+  .candle.is-out::after { opacity: 0; }
+  .float-heart { display: none; }
+}

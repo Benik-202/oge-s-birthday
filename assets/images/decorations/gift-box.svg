@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <!-- Top 40% is the lid and bow; the rest is the box. The site animates them apart. -->
+  <rect x="42" y="120" width="216" height="168" rx="6" fill="#6b1e2e"/>
+  <rect x="42" y="120" width="216" height="14" fill="#3a0d19"/>
+  <rect x="132" y="120" width="36" height="168" fill="#d8c093"/>
+  <rect x="26" y="78" width="248" height="42" rx="6" fill="#8f4053"/>
+  <rect x="132" y="78" width="36" height="42" fill="#d8c093"/>
+  <path d="M150 78C105 76 62 52 82 30c22-22 58 12 68 48 10-36 46-70 68-48 20 22-23 46-68 48z" fill="none" stroke="#b8955a" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="150" cy="76" r="13" fill="#b8955a"/>
+</svg>

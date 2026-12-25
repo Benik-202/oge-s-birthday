@@ -1,0 +1,17 @@
+/* Surprise gift. The one SVG is drawn twice, clipped into box and lid. */
+.gift { display: block; width: min(100%, 18rem); margin: var(--space-5) auto 0; padding: 0; border: 0; background: none; cursor: pointer; color: var(--burgundy); }
+.gift[hidden], .gift-reveal[hidden] { display: none; }
+.gift__art { position: relative; display: block; aspect-ratio: 1; }
+.gift__art img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gift__base { clip-path: inset(40% 0 0 0); }
+.gift__lid { clip-path: inset(0 0 60% 0); transition: transform 0.8s, opacity 0.8s; }
+.gift:not(.is-open):hover .gift__art { animation: wiggle 0.6s; }
+@keyframes wiggle { 25% { rotate: -3deg; } 75% { rotate: 3deg; } }
+.gift.is-open .gift__lid { transform: translate(18%, -35%) rotate(22deg); opacity: 0; }
+.gift-reveal { max-width: 30rem; margin: var(--space-5) auto 0; }
+.gift-reveal figure { padding: 0.6rem 0.6rem 2.2rem; margin-bottom: var(--space-4); background: var(--paper); box-shadow: var(--shadow-soft); animation: unwrap 1.2s both; }
+.gift-reveal figure img { width: 100%; height: auto; max-height: 75vh; object-fit: contain; }
+.gift-reveal h3, .gift-reveal p { animation: unwrap 1s 0.6s both; }
+.gift-reveal p { margin-top: var(--space-2); white-space: pre-line; }
+@keyframes unwrap { from { opacity: 0; transform: translateY(2rem) scale(0.85) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .gift__art, .gift-reveal * { animation: none !important; } .gift__lid { transition: none; } }

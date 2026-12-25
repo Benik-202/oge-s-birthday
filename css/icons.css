@@ -1,0 +1,22 @@
+/* Local SVG icons. Each takes the colour of the text around it. */
+.icon {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.icon--heart { --icon: url("../assets/icons/heart.svg"); }
+.icon--menu { --icon: url("../assets/icons/menu.svg"); }
+.icon--close { --icon: url("../assets/icons/close.svg"); }
+.icon--arrow-down { --icon: url("../assets/icons/arrow-down.svg"); }
+.icon--camera { --icon: url("../assets/icons/camera.svg"); }
+.icon--gift { --icon: url("../assets/icons/gift.svg"); }
+.icon--envelope { --icon: url("../assets/icons/envelope.svg"); }
+.icon--cake { --icon: url("../assets/icons/cake.svg"); }
+.icon--sparkle { --icon: url("../assets/icons/sparkle.svg"); }
+.icon--music { --icon: url("../assets/icons/music.svg"); }
+.icon--music-off { --icon: url("../assets/icons/music-off.svg"); }

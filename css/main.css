@@ -1,0 +1,50 @@
+/* Main area: section rhythm and reusable layout helpers.
+   Later stages add one file per section in css/sections/. */
+.section {
+  padding: var(--space-section) var(--space-gutter);
+  text-align: center;
+}
+
+.section:nth-of-type(even) {
+  background: var(--blush);
+}
+
+.section--dark,
+.section--dark:nth-of-type(even) {
+  background: var(--wine);
+  color: var(--cream);
+}
+
+.section__inner {
+  max-width: var(--width-page);
+  margin: 0 auto;
+}
+
+.section__note {
+  max-width: var(--width-text);
+  margin: var(--space-2) auto 0;
+}
+
+.section .button {
+  margin-top: var(--space-4);
+}
+
+.section > .media--hero {
+  margin: var(--space-5) calc(var(--space-gutter) * -1) 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 18rem));
+  justify-content: center;
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.section__inner > .grid {
+  margin-top: var(--space-5);
+}
+
+.stack > * + * {
+  margin-top: var(--space-3);
+}

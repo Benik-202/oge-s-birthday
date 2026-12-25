@@ -1,0 +1,57 @@
+/* Top bar and the chapter menu. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: var(--header-height);
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  background: var(--cream);
+  border-bottom: 1px solid rgba(184, 149, 90, 0.45);
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: 44px;
+  color: var(--burgundy);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav {
+  position: fixed;
+  z-index: 30;
+  inset: var(--header-height) 0 0 auto;
+  width: min(100%, 22rem);
+  padding: var(--space-3);
+  overflow-y: auto;
+  background: var(--cream);
+  box-shadow: var(--shadow-soft);
+}
+
+.site-nav[hidden] {
+  display: none;
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border-bottom: 1px solid rgba(107, 30, 46, 0.12);
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="true"] {
+  background: var(--blush);
+}

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#6b1e2e">
+  <title>A Birthday Made for You</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/body.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/buttons.css">
+  <link rel="stylesheet" href="css/images.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/music.css">
+  <link rel="stylesheet" href="css/sections/welcome.css">
+  <link rel="stylesheet" href="css/sections/about.css">
+  <link rel="stylesheet" href="css/sections/celebration.css">
+  <link rel="stylesheet" href="css/sections/story.css">
+  <link rel="stylesheet" href="css/sections/gallery.css">
+  <link rel="stylesheet" href="css/sections/reasons.css">
+  <link rel="stylesheet" href="css/sections/wishes.css">
+  <link rel="stylesheet" href="css/sections/letter.css">
+  <link rel="stylesheet" href="css/sections/gift.css">
+  <link rel="stylesheet" href="css/sections/confession.css">
+  <link rel="stylesheet" href="css/sections/proposal.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="site-header__brand" href="#welcome"><span class="icon icon--heart" aria-hidden="true"></span>Made for You</a>
+    <button class="button button--icon" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="icon icon--menu" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <nav class="site-nav" id="site-nav" aria-label="Chapters" hidden>
+    <ul>
+      <li><a href="#welcome">Welcome</a></li>
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#celebration">Celebration</a></li>
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reasons">Why you're special</a></li>
+      <li><a href="#wishes">Wishes</a></li>
+      <li><a href="#letter">Letter</a></li>
+      <li><a href="#gift">Surprise</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <!-- PHASE 3: Opening experience -->
+    <section class="section" id="welcome" aria-labelledby="welcome-title">
+      <img class="welcome__flower welcome__flower--top" src="assets/images/decorations/floral-corner.svg" alt="">
+      <img class="welcome__flower welcome__flower--bottom" src="assets/images/decorations/floral-corner.svg" alt="">
+      <div class="welcome__layout">
+        <p class="eyebrow">A Birthday Made for You</p>
+        <figure class="media media--portrait welcome__portrait" data-image="hero-portrait">
+          <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+        </figure>
+        <h1 id="welcome-title" data-content="herName">Oge</h1>
+        <p class="lead welcome__message" data-content="welcomeMessage">I made a little something, just for you.</p>
+        <a class="button" id="open-surprise" href="#intro">Open Your Surprise <span class="icon icon--gift" aria-hidden="true"></span></a>
+        <p class="small welcome__hint">Turn your sound on</p>
+      </div>
+    </section>
+    <section class="section" id="intro" aria-labelledby="intro-title">
+      <div class="section__inner about">
+        <div class="about__opening">
+          <figure class="media media--portrait about__portrait reveal" data-image="featured-portrait">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <div class="about__words">
+            <h2 class="reveal" id="intro-title">Celebrating <span data-content="herName">Oge</span></h2>
+            <p class="lead" data-content="introLead">Before the cake and the candles, a few words about the person all of this is for.</p>
+            <p data-content="introHello">This is Oge. Today is about her: the way she is, the good she carries, and the little things that could only belong to her.</p>
+            <h3>Your personality</h3>
+            <p data-content="personality">There is a warmth to you that people notice. You have your own way of listening, of laughing and of making an ordinary day feel lighter.</p>
+          </div>
+        </div>
+
+        <h3 class="about__heading">Your beautiful qualities</h3>
+        <ul class="about__qualities">
+          <li><h4 data-content="quality1Title">Your kindness</h4><p data-content="quality1">You care in quiet ways, even when nobody is keeping count.</p></li>
+          <li><h4 data-content="quality2Title">Your strength</h4><p data-content="quality2">You keep going, and you do it with grace.</p></li>
+          <li><h4 data-content="quality3Title">Your light</h4><p data-content="quality3">Things feel a little brighter when you are around.</p></li>
+        </ul>
+
+        <div class="about__collage">
+          <figure class="media about__photo about__photo--1 reveal" data-image="photo-01">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <figure class="media about__photo about__photo--2 reveal" data-image="photo-02">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <figure class="media about__photo about__photo--3 reveal" data-image="photo-03">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <figure class="media about__photo about__photo--4 reveal" data-image="photo-04">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <figure class="media about__photo about__photo--5 reveal" data-image="photo-05">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <div class="about__unique">
+            <h3>What makes you, you</h3>
+            <ul>
+            <li data-content="unique1">The way your face changes just before you laugh.</li>
+            <li data-content="unique2">How you say things in a way only you would.</li>
+            <li data-content="unique3">The small habits you may not even know you have.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- PHASE 4: Birthday celebration -->
+    <section class="section" id="celebration" aria-labelledby="celebration-title">
+      <img class="celebration__flowers celebration__flowers--left" src="assets/images/decorations/flowers.svg" alt="">
+      <img class="celebration__flowers celebration__flowers--right" src="assets/images/decorations/flowers.svg" alt="">
+      <div class="section__inner">
+        <h2 class="reveal" id="celebration-title">Happy Birthday, Oge</h2>
+        <div class="cake">
+          <img src="assets/images/decorations/birthday-cake.svg" alt="A two-tier birthday cake with candles" width="320" height="220">
+          <div class="cake__candles">
+            <button class="candle" type="button" aria-label="Candle 1"></button>
+            <button class="candle" type="button" aria-label="Candle 2"></button>
+            <button class="candle" type="button" aria-label="Candle 3"></button>
+            <button class="candle" type="button" aria-label="Candle 4"></button>
+            <button class="candle" type="button" aria-label="Candle 5"></button>
+          </div>
+        </div>
+        <p class="lead celebration__status" id="candle-status" aria-live="polite">Tap each candle, or blow them all out at once.</p>
+        <button class="button" id="blow-candles" type="button">Blow out the candles</button>
+        <div class="celebration__message">
+          <ul class="celebration__wishes">
+            <li>May this new year of your life be gentle with you.</li>
+            <li>May your heart find plenty of reasons to smile.</li>
+            <li>May the things you are hoping for come close.</li>
+          </ul>
+          <figure class="media media--portrait celebration__portrait reveal" data-image="birthday-portrait">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+        </div>
+        <div class="button-row music-controls" data-music-controls hidden>
+          <button class="button button--secondary" type="button" data-music-toggle>Play music</button>
+          <button class="button button--ghost" type="button" data-music-restart>Start song again</button>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="world" hidden aria-labelledby="world-title">
+      <div class="section__inner">
+        <h2 class="reveal" id="world-title">Your personal world</h2>
+        <p class="section__note">Coming in Stage 3.</p>
+        <div class="grid">
+          <figure class="media media--portrait reveal" data-image="world-01">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <figure class="media media--portrait reveal" data-image="world-02">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <figure class="media media--portrait reveal" data-image="world-03">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="story" aria-labelledby="story-title">
+      <div class="section__inner">
+        <h2 class="reveal" id="story-title">Our story</h2>
+        <p class="section__note">Tap a moment to open it.</p>
+        <ol class="story" id="story-timeline"></ol>
+      </div>
+    </section>
+    <section class="section" id="timeline" hidden aria-labelledby="timeline-title">
+      <div class="section__inner">
+        <h2 class="reveal" id="timeline-title">Memories timeline</h2>
+        <p class="section__note">Coming in Stage 3.</p>
+        <div class="grid">
+          <figure class="media media--landscape reveal" data-image="memory-01">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <figure class="media media--landscape reveal" data-image="memory-02">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <figure class="media media--landscape reveal" data-image="memory-03">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <figure class="media media--landscape reveal" data-image="memory-04">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <figure class="media media--landscape reveal" data-image="memory-05">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+          <figure class="media media--landscape reveal" data-image="memory-06">
+            <div class="media__area"><div class="media__label"><span class="icon icon--camera" aria-hidden="true"></span><span class="media__file">Photo placeholder</span></div></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="section__inner">
+        <h2 class="reveal" id="gallery-title">Photo gallery</h2>
+        <p class="section__note">Tap a photo to see it in full.</p>
+        <div class="gallery" id="gallery-grid"></div>
+      </div>
+    </section>
+    <section class="section" id="reasons" aria-labelledby="reasons-title">
+      <div class="section__inner">
+        <h2 class="reveal" id="reasons-title">Little Things That Make You Special</h2>
+        <ul class="reasons" id="reason-cards"></ul>
+      </div>
+    </section>
+    <section class="section" id="wishes" aria-labelledby="wishes-title">
+      <img class="wishes__corner wishes__corner--top" src="assets/images/decorations/floral-corner.svg" alt="">
+      <img class="wishes__corner wishes__corner--bottom" src="assets/images/decorations/floral-corner.svg" alt="">
+      <div class="section__inner wishes">
+        <h2 class="reveal" id="wishes-title">Birthday wishes and prayers</h2>
+        <p class="lead reveal">Happy birthday, <span data-content="herName">Oge</span>. I hope this new year is kind to you. I hope it gives you reasons to be proud of yourself, and days you will want to remember.</p>
+        <h3 class="reveal">Success</h3>
+        <p class="reveal">I pray that your work will be rewarded, that the right doors will open for you, and that you will have the courage to walk through them. When something takes longer than you hoped, may you not give up on yourself.</p>
+        <h3 class="reveal">Happiness</h3>
+        <p class="reveal">I pray for joy that stays: good people around you, honest laughter, and peace when you lie down at night. May you never feel you have to pretend to be happy.</p>
+        <h3 class="reveal">Protection</h3>
+        <p class="reveal">May God keep you safe in your going out and your coming in. May He guard your health, your heart and your mind, and watch over the people you love.</p>
+        <h3 class="reveal">Your dreams</h3>
+        <p class="reveal">Whatever you are quietly hoping to become, I pray you get there. May your dreams grow bigger, not smaller, and may you always have someone cheering for you.</p>
+        <p class="wishes__amen lead reveal">This is my prayer for you, today and in the year ahead. Amen.</p>
+      </div>
+    </section>
+    <section class="section" id="letter" aria-labelledby="letter-title">
+      <div class="section__inner" id="letter-stage">
+        <h2 class="reveal" id="letter-title">A letter for you</h2>
+        <button class="envelope" type="button">
+          <img src="assets/images/decorations/envelope.svg" alt="">
+          <span class="envelope__flap" aria-hidden="true"></span>
+          <img class="envelope__seal" src="assets/images/decorations/wax-seal.svg" alt="">
+          <span>Open your letter</span>
+        </button>
+        <div class="desk" hidden>
+          <img class="desk__portrait" alt="Portrait of Oge">
+          <div>
+            <article class="paper" tabindex="-1"></article>
+            <button class="button button--ghost" type="button" data-show-all>Show the whole letter</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="gift" aria-labelledby="gift-title">
+      <div class="section__inner">
+        <h2 class="reveal" id="gift-title">A surprise</h2>
+        <button class="gift" id="gift-box" type="button">
+          <span class="gift__art" aria-hidden="true">
+            <img class="gift__base" src="assets/images/decorations/gift-box.svg" alt="">
+            <img class="gift__lid" src="assets/images/decorations/gift-box.svg" alt="">
+          </span>
+          Tap to open your gift
+        </button>
+        <div class="gift-reveal" id="gift-reveal" tabindex="-1" hidden>
+          <figure><img alt=""></figure>
+          <h3></h3>
+          <p></p>
+        </div>
+      </div>
+    </section>
+    <section class="section section--dark" id="confession" aria-labelledby="confession-title">
+      <div class="section__inner">
+        <h2 class="reveal" id="confession-title">Something I want to say</h2>
+        <p class="section__note reveal" id="confession-lead" hidden></p>
+        <figure class="confession__main reveal"><img data-src="assets/images/her/confession-photo.jpg" alt="Oge"></figure>
+        <div class="confession__words" id="confession-body"></div>
+        <figure class="confession__together reveal"><img data-src="assets/images/memories/together.jpg" alt="A memory of us together"></figure>
+      </div>
+    </section>
+    <section class="section section--dark" id="proposal" aria-labelledby="proposal-title">
+      <img class="proposal__rose" src="assets/images/decorations/rose.svg" alt="">
+      <div class="section__inner proposal" id="proposal-stage">
+        <figure class="proposal__portrait"><img data-portrait alt="Portrait of Oge"></figure>
+        <div>
+          <h2 class="proposal__intro reveal" id="proposal-title" data-part="intro"></h2>
+          <a class="proposal__ask" href="ask.html">Go on</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Music: add your song as assets/audio/background-music.mp3 -->
+  <audio id="music" src="assets/audio/background-music.mp3" preload="metadata" loop></audio>
+  <div class="music-float" hidden>
+    <button class="button button--icon" id="music-toggle" type="button" aria-label="Play music">
+      <span class="icon icon--music-off" aria-hidden="true"></span>
+    </button>
+    <button type="button" data-more aria-expanded="false" aria-controls="music-panel" aria-label="Sound settings">⋯</button>
+    <div class="music-panel" id="music-panel" hidden>
+      <label>Music volume <input type="range" min="0" max="1" step="0.05" data-volume></label>
+      <label class="music-panel__check"><input type="checkbox" data-effects> Sound effects</label>
+    </div>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button type="button" data-close>Close</button>
+    <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+    <div class="lightbox__nav">
+      <button type="button" data-prev>Previous</button>
+      <button type="button" data-next>Next</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <span class="icon icon--heart" aria-hidden="true"></span>
+    <p>Made with love by <span data-content="signature">Miracle</span></p>
+  </footer>
+</body>
+</html>

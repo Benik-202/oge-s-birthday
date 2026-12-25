@@ -1,0 +1,165 @@
+/* PHASE 3: Opening experience (welcome screen). */
+
+/* Until she opens the surprise, only the welcome screen is shown. */
+.is-sealed .site-header,
+.is-sealed .site-footer,
+.is-sealed main > section:not(#welcome) {
+  display: none;
+}
+
+#welcome {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: var(--space-4) var(--space-gutter) var(--space-6);
+  background:
+    radial-gradient(circle at 50% 30%, var(--paper), transparent 65%),
+    var(--cream);
+}
+
+.welcome__layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--width-page);
+  margin: 0 auto;
+}
+
+/* Portrait: arched editorial frame. The photo is cropped, never stretched. */
+.welcome__portrait.media {
+  --portrait-height: 44vh;
+  --portrait-height: 44svh;
+  width: min(84%, calc(var(--portrait-height) * 0.8));
+  min-width: 13rem;
+  padding: 0.6rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px 999px 18px 18px;
+}
+
+.welcome__portrait .media__area {
+  border-radius: 999px 999px 12px 12px;
+}
+
+#welcome h1 {
+  font-size: clamp(2.75rem, 11vw, 6.5rem);
+  overflow-wrap: anywhere;
+}
+
+.welcome__message {
+  max-width: 32ch;
+}
+
+#welcome .button {
+  margin-top: var(--space-2);
+}
+
+.welcome__hint {
+  color: var(--rose-deep);
+}
+
+/* Floral corners */
+.welcome__flower {
+  position: absolute;
+  width: clamp(6rem, 24vw, 15rem);
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.welcome__flower--top { top: 0; left: 0; }
+.welcome__flower--bottom { right: 0; bottom: 1.5rem; rotate: 180deg; }
+
+/* Curved transition into the next (blush) section */
+#welcome::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -3.5rem;
+  height: 6rem;
+  border-radius: 50% 50% 0 0;
+  background: var(--blush);
+}
+
+/* Desktop and landscape phones: words on the left, portrait on the right */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) {
+  .welcome__layout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    column-gap: clamp(2rem, 7vw, 7rem);
+    max-width: 68rem;
+  }
+
+  .welcome__layout > * {
+    grid-column: 1;
+    justify-self: center;
+  }
+
+  .welcome__layout .eyebrow { grid-row: 2; }
+  .welcome__layout h1 { grid-row: 3; }
+  .welcome__message { grid-row: 4; }
+  .welcome__layout .button { grid-row: 5; }
+  .welcome__hint { grid-row: 6; align-self: start; }
+
+  .welcome__portrait.media {
+    --portrait-height: 78vh;
+    --portrait-height: 78svh;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    width: min(40vw, calc(var(--portrait-height) * 0.8), 30rem);
+    min-width: 11rem;
+  }
+
+  #welcome h1 { font-size: clamp(2.5rem, 7vw, 6.5rem); }
+}
+
+/* Animated introduction, in five beats */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(1.25rem); }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+.welcome__flower { animation: appear 1.8s both; }                                            /* 1. flowers */
+.welcome__portrait.media { animation: rise var(--speed-cinematic) 0.3s both; }               /* 2. portrait */
+.welcome__layout .eyebrow, #welcome h1 { animation: rise var(--speed-cinematic) 0.9s both; } /* 3. name */
+.welcome__message { animation: rise var(--speed-cinematic) 1.4s both; }                      /* 4. message */
+#welcome .button,
+.welcome__hint { animation: rise var(--speed-cinematic) 1.9s both; }                             /* 5. button */
+
+/* Petals released when the surprise is opened */
+.petal {
+  position: fixed;
+  z-index: 50;
+  width: 14px;
+  height: 18px;
+  border-radius: 80% 0 80% 0;
+  background: var(--rose);
+  pointer-events: none;
+  animation: petal 1.4s ease-out forwards;
+}
+
+.petal:nth-of-type(even) { background: var(--gold-soft); }
+
+@keyframes petal {
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--turn));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #welcome *,
+  .welcome__portrait.media {
+    animation: none !important;
+  }
+}

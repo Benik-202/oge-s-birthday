@@ -1,0 +1,12 @@
+/* The confession: light fades to dusk, then the photograph, then the words. */
+#confession { padding-top: calc(var(--space-section) * 1.6); background: linear-gradient(var(--cream), var(--wine) var(--space-section), #1e050c); }
+#confession figure { margin: var(--space-6) auto 0; }
+.confession__main img { display: block; width: 100%; max-width: 44rem; max-height: 85vh; margin: 0 auto; object-fit: contain; }
+.js .confession__main.reveal { transform: scale(0.94); transition-duration: 1.8s; }
+.js .confession__main.reveal.is-visible { transform: none; }
+.confession__words { max-width: 34rem; margin: var(--space-6) auto 0; font: 1.4rem/1.8 var(--font-display); }
+.confession__words p { margin-top: var(--space-4); white-space: pre-line; overflow-wrap: anywhere; transition-duration: var(--speed-cinematic); }
+.confession__together { max-width: 22rem; padding: 0.5rem 0.5rem 1.6rem; background: var(--paper); rotate: 2deg; }
+.confession__together img { width: 100%; height: auto; }
+@media (min-width: 900px) { .confession__together { translate: 9rem 0; } }
+@media (prefers-reduced-motion: reduce) { .js .confession__main.reveal { transform: none; } }

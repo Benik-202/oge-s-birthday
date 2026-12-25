@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="rose"><stop offset="0" stop-color="#f3c9cf" stop-opacity=".75"/><stop offset="1" stop-color="#f3c9cf" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gold"><stop offset="0" stop-color="#d8c093" stop-opacity=".4"/><stop offset="1" stop-color="#d8c093" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="120" cy="100" r="320" fill="url(#rose)"/>
+  <circle cx="700" cy="480" r="300" fill="url(#gold)"/>
+</svg>

@@ -1,0 +1,44 @@
+/* Serif headings, sans-serif body, and a few editorial text styles. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--burgundy);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--size-hero); }
+h2 { font-size: var(--size-title); }
+h3 { font-size: var(--size-subtitle); }
+
+.eyebrow {
+  color: var(--rose-deep);
+  font-size: var(--size-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.lead {
+  font-size: var(--size-lead);
+  line-height: 1.6;
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-size: var(--size-subtitle);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.small {
+  font-size: var(--size-small);
+}
+
+.section--dark h1,
+.section--dark h2,
+.section--dark h3 { color: var(--blush); }
+
+.section--dark .eyebrow { color: var(--gold-soft); }

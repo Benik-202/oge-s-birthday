@@ -1,0 +1,28 @@
+/* Personal letter: envelope, then paper in a handwritten face. */
+@font-face { font-family: "Caveat Local"; src: url("../../assets/fonts/Caveat-Regular.woff2") format("woff2"); font-display: swap; }
+.envelope { position: relative; display: block; width: min(100%, 22rem); margin: var(--space-5) auto 0; padding: 0; border: 0; background: none; cursor: pointer; perspective: 800px; }
+.envelope[hidden], .desk[hidden] { display: none; }
+.envelope > img:first-child { width: 100%; }
+.envelope__flap { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 320 / 122; background: var(--blush); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.9s; }
+.envelope__seal { position: absolute; left: calc(50% - 1.75rem); top: 40%; width: 3.5rem; transition: opacity 0.3s; }
+.envelope span:last-child { display: block; margin-top: var(--space-2); color: var(--burgundy); }
+.envelope.is-open .envelope__flap { transform: rotateX(180deg); }
+.envelope.is-open .envelope__seal { opacity: 0; }
+.envelope.is-open { animation: envelope-away 0.4s 0.7s forwards; }
+@keyframes envelope-away { to { opacity: 0; transform: translateY(2rem); } }
+.desk { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); margin-top: var(--space-5); animation: paper-in 0.8s both; scroll-margin-top: var(--header-height); }
+@keyframes paper-in { from { opacity: 0; transform: translateY(2rem); } }
+.desk__portrait { width: 9rem; aspect-ratio: 4 / 5; object-fit: cover; padding: 0.4rem 0.4rem 1.2rem; background: var(--paper); box-shadow: var(--shadow-soft); rotate: -3deg; }
+.paper {
+  width: min(100%, 38rem); padding: clamp(1.5rem, 6vw, 3.5rem); text-align: left; color: var(--ink);
+  font: 1.55rem/1.6 "Caveat Local", "Crimson Local", cursive; box-shadow: var(--shadow-soft);
+  background: var(--paper) url("../../assets/images/backgrounds/paper-grain.svg"); overflow-wrap: anywhere;
+}
+.paper p { white-space: pre-wrap; margin-bottom: var(--space-3); }
+.paper span { opacity: 0; animation: ink 0.5s forwards; animation-delay: calc(var(--i) * 0.11s + 0.8s); }
+@keyframes ink { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
+.paper.is-done span { animation: none; opacity: 1; }
+@media (min-width: 900px) { .desk { flex-direction: row; justify-content: center; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .desk, .envelope.is-open { animation: none; } .envelope__flap { transition: none; } }
+.desk > div { width: min(100%, 38rem); }
+.paper { width: 100%; }

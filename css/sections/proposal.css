@@ -1,0 +1,10 @@
+/* Final screen: the portrait in an arch, the question beside it. */
+#proposal { position: relative; display: grid; align-items: center; min-height: 100svh; overflow: hidden; background: radial-gradient(circle at 50% 35%, #6b1e2e, #1e050c 75%); }
+#proposal [hidden] { display: none; }
+.proposal { position: relative; display: grid; gap: var(--space-5); justify-items: center; align-items: center; max-width: 62rem; margin: 0 auto; }
+.proposal__portrait img { width: min(100%, 22rem); aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; margin: 0 auto; border: 1px solid var(--gold); padding: 0.5rem; border-radius: 999px 999px 18px 18px; }
+.proposal__intro { font: italic var(--size-subtitle)/1.4 var(--font-display); max-width: 22ch; margin: 0 auto; }
+.proposal__ask { display: inline-flex; align-items: center; justify-content: center; margin-top: var(--space-4); min-height: 3.25rem; min-width: 13rem; padding: 0 var(--space-4); border: 1px solid var(--gold-soft); border-radius: var(--radius-pill); color: var(--cream); text-decoration: none; }
+.proposal__ask:hover { background: var(--cream); color: var(--wine); }
+.proposal__rose { position: absolute; right: 4%; bottom: 2%; width: clamp(3.5rem, 10vw, 7rem); opacity: 0.45; pointer-events: none; }
+@media (min-width: 900px) { .proposal:has(figure) { grid-template-columns: 0.8fr 1.2fr; } }

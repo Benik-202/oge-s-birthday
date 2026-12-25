@@ -1,0 +1,15 @@
+/* Birthday wishes and prayers. The cream layer keeps the text readable. */
+#wishes {
+  position: relative; overflow: hidden;
+  background: linear-gradient(rgb(251 244 234 / 0.9), rgb(251 244 234 / 0.9)),
+    var(--wishes-photo, none) center / cover, var(--cream);
+  /* Optional photo: --wishes-photo: url("../../assets/images/backgrounds/prayers-background.jpg"); */
+}
+.wishes__corner { position: absolute; width: clamp(5rem, 18vw, 12rem); pointer-events: none; opacity: 0.7; }
+.wishes__corner--top { top: 0; left: 0; }
+.wishes__corner--bottom { right: 0; bottom: 0; rotate: 180deg; }
+.wishes { position: relative; max-width: 40rem; margin: 0 auto; }
+.wishes h3 { margin: var(--space-5) 0 var(--space-1); font-style: italic; }
+.wishes p { font: 1.3rem/1.65 var(--font-display); }
+.wishes .lead { margin-top: var(--space-3); }
+.wishes__amen { margin-top: var(--space-5); color: var(--burgundy); }

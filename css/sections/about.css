@@ -1,0 +1,53 @@
+/* Introduction: celebrating her. */
+#intro .about { text-align: left; max-width: 68rem; }
+.about h3 { margin-bottom: var(--space-2); }
+.about p { max-width: 55ch; }
+
+.about__opening { display: grid; gap: var(--space-5); align-items: center; }
+.about__portrait.media { max-width: 26rem; margin: 0 auto; }
+.about__words > * + * { margin-top: var(--space-2); }
+.about__words h3 { margin-top: var(--space-4); }
+
+.about__heading { margin-top: var(--space-6); }
+.about__qualities li { padding: var(--space-3) 0; border-top: 1px solid var(--gold); }
+.about__qualities h4 {
+  margin: 0 0 var(--space-1);
+  font: italic 400 var(--size-subtitle)/1.2 var(--font-display);
+  color: var(--burgundy);
+}
+
+/* Asymmetric composition: two staggered columns on phones */
+.about__collage {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-3) var(--space-2);
+  align-items: start;
+  margin-top: var(--space-6);
+}
+.about__photo.media { padding: 0.4rem 0.4rem 1.4rem; }
+.about__photo--1 { --ratio: 4 / 5; grid-column: 1 / 11; rotate: -1.5deg; }
+.about__photo--2 { --ratio: 1 / 1; grid-column: 6 / 13; rotate: 2deg; }
+.about__photo--3 { --ratio: 3 / 4; grid-column: 1 / 7; rotate: -2deg; }
+.about__photo--4 { --ratio: 3 / 2; grid-column: 2 / 13; rotate: 1deg; }
+.about__photo--5 { --ratio: 4 / 5; grid-column: 5 / 12; rotate: -1deg; }
+.about__unique { grid-column: 1 / -1; margin-top: var(--space-3); }
+.about__unique li { padding: var(--space-1) 0; font: italic 1.3rem/1.4 var(--font-display); }
+
+@media (min-width: 900px) {
+  .about__opening { grid-template-columns: 1.1fr 0.9fr; gap: var(--space-6); }
+  .about__portrait.media { grid-column: 2; grid-row: 1; }
+  .about__words { grid-column: 1; grid-row: 1; }
+
+  .about__qualities { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .about__qualities li:nth-child(2) { margin-top: var(--space-4); }
+  .about__qualities li:nth-child(3) { margin-top: var(--space-6); }
+
+  .about__collage { column-gap: var(--space-3); }
+  .about__photo--1 { grid-column: 1 / 6; grid-row: 1 / span 2; }
+  .about__photo--2 { grid-column: 7 / 10; grid-row: 1; margin-top: var(--space-6); }
+  .about__photo--3 { grid-column: 10 / 13; grid-row: 1; }
+  .about__unique { grid-column: 7 / 13; grid-row: 2; align-self: center; }
+  .about__photo--4 { grid-column: 2 / 8; grid-row: 3; }
+  .about__photo--5 { grid-column: 9 / 13; grid-row: 3; }
+}
+.about__opening:not(:has(figure)) { grid-template-columns: 1fr; justify-items: center; }

@@ -1,0 +1,86 @@
+/* Image components.
+   .media + one of: --hero, --portrait, --landscape, --square.
+   .bg-decor adds a decorative background behind any block. */
+.media {
+  width: 100%;
+  padding: 0.6rem 0.6rem 2.2rem;   /* polaroid border */
+  background: var(--paper);
+  border-radius: var(--radius-photo);
+  box-shadow: var(--shadow-soft);
+  color: var(--burgundy);
+}
+
+.media__area {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border: 1px dashed var(--rose);
+  background: var(--paper);
+}
+
+.media--portrait { --ratio: 4 / 5; }
+.media--landscape { --ratio: 3 / 2; }
+.media--square { --ratio: 1 / 1; }
+
+.media--hero {
+  --ratio: 16 / 9;
+  width: auto;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 599px) {
+  .media--hero.media--tall-mobile { --ratio: 9 / 16; }
+}
+
+.media picture,
+.media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.media img {
+  object-fit: cover;
+  object-position: var(--focus, 50% 30%);
+}
+
+.media__label {
+  padding: var(--space-2);
+  text-align: center;
+  font-size: var(--size-small);
+  overflow-wrap: anywhere;
+}
+
+.media__label .icon { margin: 0 auto var(--space-1); }
+
+.media.is-filled .media__area { border: 0; }
+.media.is-filled .media__label { display: none; }
+
+.bg-decor {
+  position: relative;
+  isolation: isolate;
+}
+
+.bg-decor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--decor, url("../assets/images/backgrounds/soft-glow.svg")) center / cover;
+  pointer-events: none;
+}
+
+.bg-decor--paper::before {
+  --decor: url("../assets/images/backgrounds/paper-grain.svg");
+  background-repeat: repeat;
+  background-size: 240px;
+}
+
+/* Live site: never show file names or dashed boxes while a photo loads. */
+html:not(.is-preview) .media__label { display: none; }
+html:not(.is-preview) .media__area { border: 0; }
