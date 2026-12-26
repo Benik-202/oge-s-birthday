@@ -1,5 +1,5 @@
 // Background music and optional sound effects. Nothing plays before she taps.
-// The selected song is assets/audio/A_Thousand_Years_Compressed.mp3.
+// Put the browser-ready selected song at assets/audio/background-music.mp3.
 // Choices are remembered until the tab is closed (sessionStorage).
 import { initEffects } from "./effects.js";
 
@@ -11,6 +11,7 @@ export function initMusic() {
   const float = document.querySelector(".music-float");
   const button = float.querySelector("#music-toggle");
   const stopButton = float.querySelector("#music-stop");
+  const hint = document.querySelector("#welcome-music-toggle");
   const icon = button.querySelector(".icon");
   const more = float.querySelector("[data-more]");
   const panel = float.querySelector(".music-panel");
@@ -21,6 +22,7 @@ export function initMusic() {
   const restart = controls.querySelector("[data-music-restart]");
   let missing = false;
   let resumeOnReturn = false;
+  let hasPlayed = load("music") !== null;
 
   const stored = Number(load("volume") ?? 0.6);
   slider.value = stored;
@@ -32,7 +34,7 @@ export function initMusic() {
     save("volume", slider.value);
   });
 
-  effects.checked = load("effects") === "on";
+  effects.checked = load("effects") !== "off";
   effects.addEventListener("change", () => save("effects", effects.checked ? "on" : "off"));
   initEffects(() => effects.checked, () => Number(slider.value));
 
@@ -42,6 +44,9 @@ export function initMusic() {
     icon.classList.toggle("icon--music", playing);
     icon.classList.toggle("icon--music-off", !playing);
     toggle.textContent = playing ? "Pause music" : "Play music";
+    stopButton.textContent = playing ? "Stop music" : hasPlayed ? "Continue music" : "Play music";
+    hint.textContent = playing ? "Pause music" : hasPlayed ? "Resume music" : "Turn your sound on";
+    hint.setAttribute("aria-pressed", String(playing));
   }
 
   function play() {
@@ -63,10 +68,14 @@ export function initMusic() {
     else audio.pause();
   }
 
-  function stop() {
-    save("music", "off");
-    audio.pause();
-    audio.currentTime = 0;
+  function toggleStopButton() {
+    if (audio.paused) {
+      save("music", "on");
+      play();
+    } else {
+      save("music", "off");
+      audio.pause();
+    }
   }
 
   function disable() {
@@ -76,13 +85,14 @@ export function initMusic() {
     document.querySelector(".welcome__hint").hidden = true;
   }
 
-  audio.addEventListener("play", showState);
+  audio.addEventListener("play", () => { hasPlayed = true; showState(); });
   audio.addEventListener("pause", showState);
   audio.addEventListener("error", disable);
   if (audio.error) disable();
 
   button.addEventListener("click", flip);
-  stopButton.addEventListener("click", stop);
+  stopButton.addEventListener("click", toggleStopButton);
+  hint.addEventListener("click", flip);
   toggle.addEventListener("click", flip);
   restart.addEventListener("click", () => {
     audio.currentTime = 0;

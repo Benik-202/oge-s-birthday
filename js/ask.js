@@ -19,7 +19,7 @@ const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 let count = 0;
 
 // The song starts again on her first tap, unless she paused it on the main page.
-const song = new Audio("assets/audio/A_Thousand_Years_Compressed.mp3");
+const song = new Audio("assets/audio/background-music.mp3");
 song.loop = true;
 song.preload = "none";
 const paused = () => { try { return sessionStorage.getItem("music") === "off"; } catch { return false; } };

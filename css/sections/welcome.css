@@ -61,7 +61,16 @@
 }
 
 .welcome__hint {
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
   color: var(--rose-deep);
+  cursor: pointer;
+}
+
+.welcome__hint:hover {
+  background: rgb(107 30 46 / 0.08);
 }
 
 /* Floral corners */

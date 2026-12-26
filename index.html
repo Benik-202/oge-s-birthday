@@ -69,7 +69,7 @@
         <h1 id="welcome-title" data-content="herName">Oge</h1>
         <p class="lead welcome__message" data-content="welcomeMessage">I made a little something, just for you.</p>
         <a class="button" id="open-surprise" href="#intro">Open Your Surprise <span class="icon icon--gift" aria-hidden="true"></span></a>
-        <p class="small welcome__hint">Turn your sound on</p>
+        <button class="small welcome__hint" id="welcome-music-toggle" type="button" aria-pressed="false">Turn your sound on</button>
       </div>
     </section>
     <section class="section" id="intro" aria-labelledby="intro-title">
@@ -292,7 +292,7 @@
   </main>
 
   <!-- Looping music with a visible stop control. -->
-  <audio id="music" src="assets/audio/A_Thousand_Years_Compressed.mp3" preload="metadata" loop></audio>
+  <audio id="music" src="assets/audio/background-music.mp3" preload="metadata" loop></audio>
   <div class="music-float" hidden>
     <button class="button button--icon" id="music-toggle" type="button" aria-label="Play music">
       <span class="icon icon--music-off" aria-hidden="true"></span>
