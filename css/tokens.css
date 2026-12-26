@@ -1,10 +1,40 @@
 /* Design tokens: the single place for colour, type, spacing and motion. */
 
-@font-face { font-family: "Inter Local"; src: url("../assets/fonts/Inter-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Inter Local"; src: url("../assets/fonts/Inter-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Crimson Local"; src: url("../assets/fonts/CrimsonText-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Crimson Local"; src: url("../assets/fonts/CrimsonText-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Crimson Local"; src: url("../assets/fonts/CrimsonText-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face {
+  font-family: "Inter Local";
+  src: url("../assets/fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Local";
+  src: url("../assets/fonts/Inter-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Crimson Local";
+  src: url("../assets/fonts/CrimsonText-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Crimson Local";
+  src: url("../assets/fonts/CrimsonText-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Crimson Local";
+  src: url("../assets/fonts/CrimsonText-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
 
 :root {
   /* Colour */
@@ -13,10 +43,14 @@
   --blush: #f3c9cf;
   --cream: #fbf4ea;
   --paper: #fffdf9;
-  --rose: #b85c70;          /* muted rose: borders, ornaments, large text */
-  --rose-deep: #8f4053;     /* muted rose for small text */
-  --gold: #b8955a;          /* rules and ornaments, never text on light */
-  --gold-soft: #d8c093;     /* gold on dark backgrounds */
+  --rose: #b85c70;
+  /* muted rose: borders, ornaments, large text */
+  --rose-deep: #8f4053;
+  /* muted rose for small text */
+  --gold: #b8955a;
+  /* rules and ornaments, never text on light */
+  --gold-soft: #d8c093;
+  /* gold on dark backgrounds */
   --ink: #2c1b1f;
   --line: rgba(184, 149, 90, 0.45);
 

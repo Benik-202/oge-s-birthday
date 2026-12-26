@@ -3,10 +3,10 @@
 const DIR = "assets/images/her/reason-";
 
 export const reasons = [
-  { title: "Your smile", text: "", photo: `${DIR}01.jpg` },
-  { title: "Your heart", text: "", photo: "" },
-  { title: "The way you talk", text: "", photo: "" },
-  { title: "How you care", text: "", photo: `${DIR}02.jpg` },
-  { title: "Your strength", text: "", photo: "" },
-  { title: "The little habit I love", text: "", photo: `${DIR}03.jpg` },
+  { title: "Your smile", text: "I don't know if you realise how beautiful your smile is. Whenever you smile, you become even cuter and more charming. It genuinely makes me happy, and the funny thing is, your smile is so contagious that I always find myself smiling too. I could never get tired of seeing it. ❤️", photo: `${DIR}01.jpg` },
+  { title: "Your heart", text: "I love how fun you are and the kind of person you are. There's just something about your personality that makes you enjoyable to be around. Honestly, it's difficult to pick out just one thing because I find so many little things about you special. I guess I just love you for being you. ❤️", photo: "" },
+  { title: "The way you talk", text: "I love how you can tell me almost anything, even when you think it might annoy me. It means a lot that you're comfortable enough to be yourself around me and say what's on your mind. And honestly, I really love hearing your voice. I could listen to you talk for hours and still want to hear more. ❤️", photo: "" },
+  { title: "How you care", text: "I love how you get concerned when I don't eat or when something is wrong with me. Sometimes you even get mad at me for not taking proper care of myself. 😂 But honestly, I find that really sweet. It makes me feel like you genuinely care about my well-being, and I love that about you. ❤️", photo: `${DIR}02.jpg` },
+  { title: "Your strength", text: "I admire how strong you are. Even when people do things that could bring you down, you don't let them define you or take away your happiness. You might look all soft and innocent 😂, but there's a strong girl in you, and I really admire that about you. Never lose that part of yourself.", photo: "" },
+  { title: "The little habit I love", text: "I love how caring you naturally are, even when you try not to show it. And how you sometimes find yourself going back to the things you love, even when you try to walk away from them. I know you always want to be strong, but I hope you understand that you don't always have to be. Sometimes, you need someone you can lean on, someone you can cry with and someone who reminds you that it's okay not to be okay. You deserve that too. ❤️", photo: `${DIR}03.jpg` },
 ];
