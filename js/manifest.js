@@ -18,6 +18,8 @@ export const images = [
   one(HER, "featured-portrait", "portrait", "Portrait of Oge", "intro", { file: `${HER}featured-portrait.jpg` }),
   ...series(HER, "photo", 5, "portrait", "Photo of Oge", "intro"),
   one(HER, "birthday-portrait", "portrait", "Birthday portrait of Oge", "celebration", { file: `${HER}birthday-portrait.jpg` }),
-  ...series(HER, "world", 3, "portrait", "Favourite thing", "world"),
+  one(HER, "world-01", "portrait", "Favourite thing 1", "world", { file: `${HER}gallery-09.jpg` }),
+  one(HER, "world-02", "portrait", "Favourite thing 2", "world", { file: `${HER}gallery-01.jpg` }),
+  one(HER, "world-03", "portrait", "Favourite thing 3", "world", { file: `${HER}gallery-10.jpg` }),
   ...series(MEMORIES, "memory", 6, "landscape", "Memory", "timeline"),
 ];

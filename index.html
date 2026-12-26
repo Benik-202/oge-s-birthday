@@ -291,12 +291,13 @@
     </section>
   </main>
 
-  <!-- Music: add your song as assets/audio/background-music.mp3 -->
-  <audio id="music" src="assets/audio/background-music.mp3" preload="metadata" loop></audio>
+  <!-- Looping music with a visible stop control. -->
+  <audio id="music" src="assets/audio/A_Thousand_Years_Compressed.mp3" preload="metadata" loop></audio>
   <div class="music-float" hidden>
     <button class="button button--icon" id="music-toggle" type="button" aria-label="Play music">
       <span class="icon icon--music-off" aria-hidden="true"></span>
     </button>
+    <button class="music-stop" id="music-stop" type="button">Stop music</button>
     <button type="button" data-more aria-expanded="false" aria-controls="music-panel" aria-label="Sound settings">⋯</button>
     <div class="music-panel" id="music-panel" hidden>
       <label>Music volume <input type="range" min="0" max="1" step="0.05" data-volume></label>

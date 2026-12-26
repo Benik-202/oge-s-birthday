@@ -12,8 +12,8 @@ Double-clicking `index.html` will not run the JavaScript. In this folder run:
 Edit `js/content.js`.
 
 ## Add the music
-Save your song as `assets/audio/background-music.mp3` (MP3, ideally under 4 MB). It starts when she taps
-"Open Your Surprise", loops, and has a pause button. Use a song you have permission to publish.
+Save your song as `assets/audio/A_Thousand_Years_Compressed.mp3` (MP3, ideally under 4 MB). It starts when she taps
+"Open Your Surprise", loops, and has a stop button. Use a song you have permission to publish.
 
 ## Add the main portrait
 Save it as `assets/images/her/hero-portrait.jpg` (4:5, portrait).

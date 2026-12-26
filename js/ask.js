@@ -19,17 +19,17 @@ const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 let count = 0;
 
 // The song starts again on her first tap, unless she paused it on the main page.
-const song = new Audio("assets/audio/background-music.mp3");
+const song = new Audio("assets/audio/A_Thousand_Years_Compressed.mp3");
 song.loop = true;
 song.preload = "none";
 const paused = () => { try { return sessionStorage.getItem("music") === "off"; } catch { return false; } };
 const remember = (value) => { try { sessionStorage.setItem("music", value); } catch { /* private mode */ } };
-song.addEventListener("play", () => { sound.hidden = false; sound.textContent = "Pause music"; });
+song.addEventListener("play", () => { sound.hidden = false; sound.textContent = "Stop music"; });
 song.addEventListener("pause", () => { sound.textContent = "Play music"; });
 sound.addEventListener("click", () => {
   remember(song.paused ? "on" : "off");
   if (song.paused) song.play().catch(() => {});
-  else song.pause();
+  else { song.pause(); song.currentTime = 0; }
 });
 const startSong = () => { if (song.paused && !paused()) song.play().catch(() => {}); };
 

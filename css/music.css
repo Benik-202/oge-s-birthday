@@ -26,6 +26,18 @@
   min-height: 48px;
 }
 
+.music-float .music-stop {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--burgundy);
+  font-size: var(--size-small);
+  cursor: pointer;
+}
+.music-float .music-stop:hover { background: var(--blush); }
+
 .music-float [data-more] {
   min-width: 44px;
   min-height: 44px;

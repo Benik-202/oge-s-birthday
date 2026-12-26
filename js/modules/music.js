@@ -1,5 +1,5 @@
 // Background music and optional sound effects. Nothing plays before she taps.
-// Put your song at assets/audio/background-music.mp3
+// The selected song is assets/audio/A_Thousand_Years_Compressed.mp3.
 // Choices are remembered until the tab is closed (sessionStorage).
 import { initEffects } from "./effects.js";
 
@@ -10,6 +10,7 @@ export function initMusic() {
   const audio = document.querySelector("#music");
   const float = document.querySelector(".music-float");
   const button = float.querySelector("#music-toggle");
+  const stopButton = float.querySelector("#music-stop");
   const icon = button.querySelector(".icon");
   const more = float.querySelector("[data-more]");
   const panel = float.querySelector(".music-panel");
@@ -62,6 +63,12 @@ export function initMusic() {
     else audio.pause();
   }
 
+  function stop() {
+    save("music", "off");
+    audio.pause();
+    audio.currentTime = 0;
+  }
+
   function disable() {
     missing = true;
     float.hidden = true;
@@ -75,6 +82,7 @@ export function initMusic() {
   if (audio.error) disable();
 
   button.addEventListener("click", flip);
+  stopButton.addEventListener("click", stop);
   toggle.addEventListener("click", flip);
   restart.addEventListener("click", () => {
     audio.currentTime = 0;
