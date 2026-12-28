@@ -22,6 +22,7 @@ export function initMusic() {
   const restart = controls.querySelector("[data-music-restart]");
   let missing = false;
   let resumeOnReturn = false;
+  let collapseTimer;
   let hasPlayed = load("music") !== null;
 
   const stored = Number(load("volume") ?? 0.6);
@@ -90,7 +91,11 @@ export function initMusic() {
   audio.addEventListener("error", disable);
   if (audio.error) disable();
 
-  button.addEventListener("click", flip);
+  button.addEventListener("click", () => {
+    setExpanded(true);
+    scheduleCollapse();
+    flip();
+  });
   stopButton.addEventListener("click", toggleStopButton);
   hint.addEventListener("click", flip);
   toggle.addEventListener("click", flip);
@@ -104,9 +109,42 @@ export function initMusic() {
     panel.hidden = !open;
     more.setAttribute("aria-expanded", String(open));
   }
-  more.addEventListener("click", () => setPanel(panel.hidden));
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") setPanel(false); });
-  document.addEventListener("click", (event) => { if (!float.contains(event.target)) setPanel(false); });
+  function setExpanded(open) {
+    float.classList.toggle("is-expanded", open);
+    if (!open) clearTimeout(collapseTimer);
+  }
+  function scheduleCollapse() {
+    clearTimeout(collapseTimer);
+    collapseTimer = setTimeout(() => {
+      setPanel(false);
+      setExpanded(false);
+    }, 3000);
+  }
+  float.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") {
+      clearTimeout(collapseTimer);
+      setExpanded(true);
+    }
+  });
+  float.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") scheduleCollapse();
+  });
+  more.addEventListener("click", () => {
+    setPanel(panel.hidden);
+    scheduleCollapse();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      setPanel(false);
+      setExpanded(false);
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!float.contains(event.target)) {
+      setPanel(false);
+      setExpanded(false);
+    }
+  });
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {

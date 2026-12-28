@@ -15,6 +15,44 @@
   color: var(--burgundy);
 }
 
+/* Keep the floating control quiet until it is opened. */
+.music-float:not(.is-expanded) .music-stop,
+.music-float:not(.is-expanded) [data-more] {
+  max-width: 0;
+  min-width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .music-float:hover:not(.is-expanded) .music-stop,
+  .music-float:hover:not(.is-expanded) [data-more],
+  .music-float:focus-within:not(.is-expanded) .music-stop,
+  .music-float:focus-within:not(.is-expanded) [data-more] {
+    max-width: 12rem;
+    min-width: 44px;
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.music-float {
+  transition: padding 220ms ease;
+}
+
+.music-float .music-stop,
+.music-float [data-more] {
+  flex: 0 0 auto;
+  max-width: 12rem;
+  opacity: 1;
+  transition: max-width 220ms ease, min-width 220ms ease, padding 220ms ease, opacity 160ms ease;
+}
+
 .music-float[hidden],
 .music-panel[hidden],
 .music-panel label[hidden] {

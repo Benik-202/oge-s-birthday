@@ -15,7 +15,7 @@ const one = (folder, id, type, alt, section, extra = {}) =>
 
 export const images = [
   one(HER, "hero-portrait", "portrait", "Portrait of Oge", "welcome", { file: `${HER}hero-portrait.jpg`, eager: true, focus: "50% 25%" }),
-  one(HER, "featured-portrait", "portrait", "Portrait of Oge", "intro", { file: `${HER}featured-portrait.jpg` }),
+  one(HER, "featured-portrait", "portrait", "Portrait of Oge", "intro", { file: `${HER}gallery-08.jpg` }),
   ...series(HER, "photo", 5, "portrait", "Photo of Oge", "intro"),
   one(HER, "birthday-portrait", "portrait", "Birthday portrait of Oge", "celebration", { file: `${HER}birthday-portrait.jpg` }),
   one(HER, "world-01", "portrait", "Favourite thing 1", "world", { file: `${HER}gallery-09.jpg` }),
